@@ -1,9 +1,14 @@
 id,name,subtype,defense,soak,ward,encumbrance,hardPoints,price,rarity,qualities,effect
-gambeson,Gambeson,personal,0,1,0,1,1,50,2,,"A quilted coat of layered linen or wool, worn alone or beneath heavier armor."
-brigandine,Brigandine,personal,1,1,0,3,2,275,3,,Small overlapping metal plates riveted beneath a fitted coat of stout fabric or leather.
-mail,Mail,personal,0,2,0,3,2,450,3,,A flexible shirt of interlinked iron rings that protects against cuts and thrusts.
-half-plate,Half Plate,personal,1,2,0,4,2,900,5,,A mixed harness of shaped steel plates and lighter protection at the joints and limbs.
-plate,Plate,personal,1,4,0,5,3,3000,6,,"A full articulated harness of fitted steel plates, made for a wealthy and well-equipped warrior."
-padded-barding,Padded Barding,barding,0,1,0,4,3,100,,,Quilted cloth coverings protect a mount from glancing blows without burdening it with metal.
-mail-barding,Mail Barding,barding,0,2,0,6,,500,5,,"Linked iron rings drape a mount’s vulnerable body, often over a padded underlayer."
-plate-barding,Plate Barding,barding,1,3,0,8,,1500,6,,"Shaped steel plates shield a warhorse’s head and body, an imposing battlefield sight."
+clothing,Clothing,Conventional,0,0,0,0,0,25,0,,Ordinary everyday apparel with no specialized protective construction.
+vault_suit,Vault Suit,Conventional,0,0,1,1,1,200,3,,A durable pre-War Vault-Tec jumpsuit designed for everyday life inside a Vault.
+raider_armor,Raider Armor,Conventional,0,1,1,3,1,250,1,,"Improvised armor assembled from scavenged plates, scraps, and protective padding."
+leather_armor,Leather Armor,Conventional,0,1,2,2,2,450,2,,"Flexible armor made from treated leather, providing better protection against energy attacks than improvised gear."
+metal_armor,Metal Armor,Conventional,0,2,1,4,2,600,3,,"Heavy armor made from scavenged sheet metal and welded plates, favoring physical protection."
+combat_armor,Combat Armor,Conventional,1,2,2,3,3,2500,5,,Pre-War military armor combining ballistic plates and insulating materials for balanced protection.
+marine_armor,Marine Armor,Conventional,1,3,3,5,4,5500,8,,Heavy-duty military assault armor engineered for exceptional physical and energy protection.
+hazmat_suit,Hazmat Suit,Conventional,0,0,1,2,1,750,5,,A sealed protective suit designed for hazardous and irradiated environments. Add two boosts to overcome the effects of environmental radiation. Reduce Rads from Irradiate by 2.
+raider_power_armor,Raider Power Armor,Power Armor,0,4,2,7,2,5000,7,,A salvaged Power Armor frame fitted with crude plates and improvised components.
+t45_power_armor,T-45 Power Armor,Power Armor,1,4,3,6,3,9000,8,,An early military Power Armor model built around robust armored plating.
+t51_power_armor,T-51 Power Armor,Power Armor,1,5,4,6,4,13000,9,,An advanced pre-War military Power Armor model with reinforced protection and improved systems.
+t60_power_armor,T-60 Power Armor,Power Armor,1,5,5,6,4,16000,9,,A heavy military Power Armor model with particularly strong protection against energy attacks.
+x01_power_armor,X-01 Power Armor,Power Armor,1,5,6,6,5,25000,10,,An experimental advanced Power Armor model incorporating sophisticated protective materials and systems.

@@ -1,25 +1,55 @@
-id,name,skill,damageType,damage,critical,range,thrownRange,encumbrance,hardPoints,price,rarity,qualities,effect
-club,Club,melee-light,brawn-plus,2,5,Engaged,,2,0,50,1,,"A simple bludgeon of hardwood, often little more than a heavy cudgel."
-dagger,Dagger,melee-light,brawn-plus,1,2,Engaged,,1,1,150,2,,"A short double-edged blade suited to close fighting, utility work, and concealment."
-sword,Sword,melee-light,brawn-plus,2,2,Engaged,,1,1,225,3,Defensive 1,"A one-handed fighting sword of the sort carried by knights, guards, and professional soldiers."
-longsword,Longsword,melee-light,brawn-plus,3,2,Engaged,,2,1,225,4,Defensive 1,"A longer, heavier sword designed for powerful cuts and thrusts while retaining enough balance for defense."
-axe,Axe,melee-light,brawn-plus,2,3,Engaged,,2,1,175,2,Vicious 1,"A sturdy one-handed axe equally familiar as a tool and battlefield weapon."
-mace,Mace,melee-light,brawn-plus,2,4,Engaged,,2,1,175,3,Pierce 2,"A heavy-headed bludgeon designed to crush through armor and bone."
-warhammer,Warhammer,melee-light,brawn-plus,2,4,Engaged,,2,1,225,4,Pierce 3,"A compact military hammer built to concentrate force against armored opponents."
-light-spear,Light Spear,melee-light,brawn-plus,2,4,Engaged,Short,2,1,125,2,Accurate 1|Defensive 1,"A light thrusting spear balanced well enough to be cast at nearby foes."
-spear,Spear,melee-heavy,brawn-plus,3,3,Engaged,,2,1,225,3,Defensive 1|Pierce 1|Brace,"A stout two-handed spear used to hold ground against infantry and charging enemies."
-greatsword,Greatsword,melee-heavy,brawn-plus,5,2,Engaged,,3,2,275,5,Defensive 1|Pierce 1|Unwieldy 3,"A massive two-handed sword requiring skill and training to wield effectively."
-greataxe,Greataxe,melee-heavy,brawn-plus,5,3,Engaged,,4,2,200,4,Cumbersome 3|Vicious 2,"A heavy two-handed axe capable of inflicting devastating wounds."
-maul,Maul,melee-heavy,brawn-plus,6,4,Engaged,,4,2,275,4,Cumbersome 3|Inaccurate 1|Pierce 3,"An enormous two-handed hammer whose crushing blows are especially dangerous to armored foes."
-polearm,Polearm,melee-heavy,brawn-plus,4,3,Engaged,,3,2,250,4,Defensive 1|Pierce 1,"A long-shafted battlefield weapon combining reach with a cutting or thrusting head."
-pike,Pike,melee-heavy,brawn-plus,4,3,Short,,4,2,200,4,Cumbersome 3|Brace,"A very long infantry spear intended for formation fighting. Cannot be used to attack targets at Engaged range."
-lance,Lance,melee-heavy,brawn-plus,4,3,Engaged,,4,2,250,5,Cumbersome 3,"A heavy cavalry spear intended for the charge. Normally requires two hands. May be used one-handed while mounted. A mounted Charge with a lance gains Pierce 2."
-staff,Staff,melee-heavy,brawn-plus,2,4,Engaged,,3,1,100,1,Defensive 1,"A long hardwood staff used as both a walking implement and defensive weapon."
-shield,Shield,melee-light,brawn-plus,0,6,Engaged,,2,1,60,2,Defensive 1|Deflection 1|Inaccurate 1|Knockdown,"A sturdy handheld shield used to ward off melee blows and missiles."
-dart,Dart,ranged,brawn-plus,1,3,Short,,1,0,20,1,Limited Ammo 1,"A small weighted throwing weapon intended for short-ranged harassment."
-throwing-knife,Throwing Knife,ranged,brawn-plus,1,2,Short,,1,0,50,2,Limited Ammo 1,"A compact knife balanced specifically for throwing."
-sling,Sling,ranged,fixed,4,4,Medium,,1,0,25,1,Concussive 1,"A simple leather or woven sling capable of hurling stones with surprising force."
-bow,Bow,ranged,fixed,7,3,Medium,,2,2,500,3,,"A conventional hunting and war bow common throughout much of Westeros."
-longbow,Longbow,ranged,fixed,8,3,Long,,3,2,750,5,Cumbersome 3,"A powerful long-limbed bow requiring considerable strength and practice to use effectively."
-light-crossbow,Light Crossbow,ranged,fixed,7,2,Medium,,3,2,675,4,Pierce 1|Prepare 1,"A compact mechanical bow that is easier to aim than a hand bow but slower to reload."
-heavy-crossbow,Heavy Crossbow,ranged,fixed,9,2,Long,,4,2,950,6,Cumbersome 3|Pierce 2|Prepare 2,"A powerful crossbow built with a heavy prod and spanning mechanism, capable of defeating substantial armor."
+id,name,skill,damageType,damage,critical,range,thrownRange,encumbrance,hardPoints,ammoType,price,rarity,qualities,effect
+1,10mm Pistol,Small Guns,Physical,6,3,Medium,,1,3,10mm,150,2,,"A dependable pre-War semiautomatic sidearm, widely prized for its manageable recoil and sturdy construction."
+2,.44 Magnum Revolver,Small Guns,Physical,8,3,Medium,,2,2,.44 Magnum,250,4,Limited Ammo 6,"A powerful six-shot handgun whose heavy cartridges reward deliberate, well-placed shots."
+3,Pipe Gun,Small Guns,Physical,5,4,Medium,,1,4,.38,50,1,Inaccurate 1,"A crude firearm assembled from scavenged pipes, springs, and whatever working parts can be found."
+4,Pipe Rifle,Small Guns,Physical,7,4,Long,,3,5,.38,75,1,Inaccurate 1,"A makeshift long gun built from scrap, offering greater reach at the cost of inconsistent accuracy."
+5,10mm Submachine Gun,Small Guns,Physical,6,3,Medium,,2,3,10mm,300,3,Auto-fire,A compact automatic 10mm firearm favored for close-quarters fighting and suppressive bursts.
+6,Tommy Gun,Small Guns,Physical,7,3,Medium,,3,3,.45,400,4,Auto-fire,"A heavy, old-fashioned submachine gun with a distinctive drum or box magazine and rapid rate of fire."
+7,Hunting Rifle,Small Guns,Physical,9,3,Long,,4,4,.308,350,3,,"A rugged bolt-action rifle suited to patient shooting, hunting, and long-distance skirmishes."
+8,Assault Rifle,Small Guns,Physical,8,3,Long,,4,4,5.56mm,800,5,Auto-fire,A military-style automatic rifle built for sustained fire across open ground.
+9,Combat Rifle,Small Guns,Physical,9,3,Long,,4,4,.45,700,4,,"A sturdy, hard-hitting service rifle valued for its reliability and stopping power."
+10,Combat Shotgun,Small Guns,Physical,10,2,Short,,4,3,12 Gauge,600,4,,A semiautomatic shotgun that delivers punishing blasts at close range.
+11,Double-Barrel Shotgun,Small Guns,Physical,10,2,Short,,3,2,12 Gauge,200,2,Linked 1; Limited Ammo 2,A simple twin-barreled shotgun capable of firing both shells in rapid succession before reloading.
+12,Railway Rifle,Small Guns,Physical,10,2,Medium,,5,2,Railway Spike,1200,7,Pierce 2,An improvised industrial weapon that drives heavy railway spikes into its targets.
+13,Syringer,Small Guns,Physical,2,5,Medium,,3,2,Syringe,300,5,Limited Ammo 1; Special ammunition,A specialized dart launcher designed to deliver chemical compounds rather than conventional bullets.
+14,Radium Rifle,Small Guns,Physical,6,3,Long,,4,3,.45,900,7,Irradiate 3,A radioactive rifle whose conventional shots also expose targets to dangerous radiation.
+15,Laser Pistol,Energy Weapons,Energy,6,3,Medium,,1,3,Fusion Cell,500,4,Accurate 1,A compact directed-energy sidearm that fires accurate beams of coherent light.
+16,Laser Rifle,Energy Weapons,Energy,8,3,Long,,4,4,Fusion Cell,1000,5,Accurate 1,A precision energy rifle that projects focused laser fire over long distances.
+17,Plasma Pistol,Energy Weapons,Energy,8,3,Medium,,2,2,Plasma Cartridge,900,6,Inaccurate 1; Burn 2,A compact energy weapon that hurls slow-moving bolts of superheated plasma.
+18,Plasma Rifle,Energy Weapons,Energy,10,3,Long,,4,3,Plasma Cartridge,1800,7,Inaccurate 1; Burn 2,A powerful energy rifle that launches volatile plasma bolts capable of igniting targets.
+19,Gamma Gun,Energy Weapons,Energy,0,5,Medium,,2,2,Gamma Round,1200,7,Irradiate 5,An unusual radiation projector designed to irradiate targets rather than inflict conventional wounds.
+20,Minigun,Big Guns,Physical,12,3,Long,,6,3,5mm,2500,6,Auto-fire; Cumbersome 3,A motor-driven rotary machine gun that saturates an area with a torrent of small-caliber rounds.
+21,Gatling Laser,Big Guns,Energy,12,3,Long,,6,3,Fusion Core,4000,7,Auto-fire; Cumbersome 3,A rotary laser cannon that draws substantial power to deliver sustained energy fire.
+22,Flamer,Big Guns,Energy,9,3,Short,,5,2,Flamer Fuel,1500,5,Burn 3; Blast 4,A pressurized incendiary weapon that sprays burning fuel across nearby targets.
+23,Missile Launcher,Big Guns,Physical,15,2,Long,,6,3,Missile,2000,6,Blast 8; Cumbersome 3; Limited Ammo 1,A shoulder-fired launcher designed to propel explosive missiles over long distances.
+24,Fat Man,Big Guns,Physical,25,2,Long,,7,2,Mini Nuke,5000,9,Blast 12; Cumbersome 4; Limited Ammo 1,A man-portable nuclear catapult that lobs miniature atomic warheads with devastating force.
+25,Plasma Caster,Big Guns,Energy,14,2,Long,,5,3,Plasma Cartridge,3500,8,Burn 2; Cumbersome 3,A heavy energy weapon that launches concentrated masses of destructive plasma.
+26,Junk Jet,Big Guns,Physical,10,3,Medium,,6,4,Junk,1000,6,Knockdown; Cumbersome 3,A jury-rigged pneumatic cannon that turns loose scrap into dangerous projectiles.
+27,Combat Knife,Melee,Physical,+1,3,Engaged,,1,1,,50,2,,A sturdy fighting knife intended for quick strikes and close-quarters survival.
+28,Machete,Melee,Physical,+2,3,Engaged,,2,2,,100,2,,A broad chopping blade equally useful for clearing brush and fighting enemies.
+29,Officer's Sword,Melee,Physical,+2,2,Engaged,,2,2,,250,5,Defensive 1; Unwieldy 3,A finely balanced military-style sword that rewards skillful handling and precise cuts.
+30,Baseball Bat,Melee,Physical,+2,4,Engaged,,2,2,,40,1,Disorient 2,A wooden or metal sporting bat repurposed as a blunt instrument.
+31,Tire Iron,Melee,Physical,+2,4,Engaged,,2,1,,25,0,,A commonplace automotive tool whose weight makes it an effective improvised club.
+32,Fire Axe,Melee,Physical,+3,3,Engaged,,3,2,,100,2,Vicious 1,"A long-handled chopping tool capable of delivering deep, brutal cuts."
+33,Sledgehammer,Melee,Physical,+4,4,Engaged,,4,2,,150,2,Knockdown; Cumbersome 3,A heavy two-handed hammer that trades speed for tremendous crushing force.
+34,Super Sledge,Melee,Physical,+5,3,Engaged,,5,3,,1500,7,Concussive 1; Cumbersome 3,A powered sledgehammer whose enhanced impact mechanism delivers devastating blows.
+35,Ripper,Melee,Physical,+2,3,Engaged,,3,2,,900,6,Pierce 2; Vicious 1,A motorized cutting blade that tears into targets with a rapidly moving chain of teeth.
+36,Shishkebab,Melee,Physical,+3,3,Engaged,,3,2,,1200,7,Burn 2,A modified sword fitted with an ignition system that sets its blade ablaze.
+37,Brass Knuckles,Unarmed,Physical,+1,4,Engaged,,1,1,,40,1,Disorient 1,Simple metal knuckle guards that concentrate the force of a punch.
+38,Power Fist,Unarmed,Physical,+4,3,Engaged,,3,3,,1200,7,Knockdown,A powered gauntlet that multiplies the force of an armored punch.
+39,Deathclaw Gauntlet,Unarmed,Physical,+3,2,Engaged,,3,2,,800,6,Vicious 2; Unwieldy 3,A vicious clawed gauntlet fashioned to resemble the talons of a deathclaw.
+40,Ballistic Fist,Unarmed,Physical,+5,3,Engaged,,4,2,,2000,8,Concussive 1,A heavy mechanical fist that discharges a shotgun-like blast on impact.
+41,Zap Glove,Unarmed,Energy,+1,4,Engaged,,2,2,,500,5,Stun 3,An electrified glove that delivers a painful shock through direct contact.
+42,Meat Hook,Unarmed,Physical,+2,3,Engaged,,2,1,,50,1,Vicious 1,A hooked butcher’s tool adapted for brutal hand-to-hand fighting.
+43,Throwing Knife,Throwing,Physical,+1,3,Short,Short,1,1,,30,2,,A balanced knife intended to be hurled at an enemy rather than wielded in hand.
+44,Throwing Spear,Throwing,Physical,+2,3,Short,Short,2,2,,50,2,Pierce 1,A lightweight spear designed for accurate throws and penetrating strikes.
+45,Tomahawk,Throwing,Physical,+2,3,Short,Short,2,2,,60,3,Vicious 1,"A short-handled axe weighted for throwing, with a keen chopping edge."
+46,Frag Grenade,Throwing,Physical,8,4,Short,Short,1,0,,50,4,Blast 6,A fragmentation explosive that scatters lethal shrapnel across a wide area.
+47,Plasma Grenade,Throwing,Energy,10,3,Short,Short,1,0,,250,7,Blast 8; Burn 2,A military grenade that releases an explosive burst of superheated plasma.
+48,Molotov Cocktail,Throwing,Energy,6,4,Short,Short,1,0,,20,2,Blast 4; Burn 3,An improvised bottle of burning fuel that bursts on impact and spreads fire.
+49,Flashbang Grenade,Throwing,Physical,6,,Short,Short,1,0,,100,5,Blast 6; Disorient 3; Stun Damage,A concussion grenade that overwhelms nearby targets with a blinding flash and deafening blast.
+50,Pulse Grenade,Throwing,Energy,6,4,Short,Short,1,0,,175,6,Blast 4; Disorient 3; EMP,An electromagnetic grenade that disrupts electronics and robotic targets.
+51,Frag Mine,Explosives,Physical,10,3,,,2,0,,75,5,Blast 8,A pressure- or proximity-triggered explosive that showers the surrounding area with fragments.
+52,Bottlecap Mine,Explosives,Physical,12,3,,,2,0,,200,5,Blast 10; Vicious 2,A powerful improvised mine packed with metal debris and explosive charges.
+53,Plasma Mine,Explosives,Energy,12,3,,,2,0,,300,7,Blast 8; Burn 2,A concealed explosive charge that detonates in a burst of superheated plasma.
+54,Pulse Mine,Explosives,Energy,8,4,,,2,0,,225,6,Blast 6; Disorient 3; EMP,An electromagnetic mine designed to disable machinery and robotic threats.
