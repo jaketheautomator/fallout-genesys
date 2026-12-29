@@ -4,38 +4,69 @@ bedroll,Bedroll,general,1,15,0,A compact bundle of bedding tied for easy carriag
 blanket,Blanket,general,1,5,0,A heavy woolen covering useful for warmth at camp or on the march.
 small-tent,Small Tent,general,3,30,2,A simple canvas shelter suitable for one or two travelers.
 large-tent,Large Tent,general,5,75,4,A roomy canvas pavilion that shelters a small group and its belongings.
-waterskin,Waterskin,general,0.5,5,0,A stitched leather vessel for carrying drinking water or other liquids. Encumbrance listed assumes the waterskin is full.
 rope,Rope,general,1,5,1,"A coil of stout hemp rope useful for hauling, climbing, and securing loads."
+winter-clothing,Winter Clothing,general,1,100,3,"Thick wool, fur, and layered garments intended for travel through bitter weather. When worn, removes up to 2 Setback dice from Survival checks caused by cold weather."
+footlocker,Footlocker,general,0,100,1,Items may be kept in a footlocker at your primary settlement. Items stored this way do not count against your encumbrance but are unavailable while traveling.
+flashlight,Flashlight,general,0,30,2,A battery-powered light that throws a narrow beam.
+lantern,Lantern,general,1,20,1,A hooded oil lantern that lights a campsite or small room.
+flares,Flares (3),general,0,15,2,Road flares that burn bright red for a few minutes each.
+lighter,Lighter,general,0,5,1,A flip lighter that still sparks.
+gas-mask,Gas Mask,general,1,100,3,"Filters dust, spores and most airborne toxins. Does not stop Rads."
+canteen,Canteen,general,0.5,5,0,A metal flask of drinking water. Listed encumbrance is for a full canteen.
+purified-water,Purified Water,general,0.5,10,2,A sealed container of clean water. Drinking it gives no Rads.
+rations,"Rations, One Day",general,0,5,0,"Jerky, canned goods and pre-War snack cakes for one day."
 grappling-hook,Grappling Hook,tool,1,10,3,"An iron hook with several prongs, made to catch on ledges, walls, or railings."
-flint-and-steel,Flint and Steel,tool,0,10,1,A striker and sharp flint used with tinder to kindle a fire.
-torches,Torches (3),general,1,3,0,Pitch-soaked wooden brands that provide a portable but short-lived flame.
-lantern,Lantern,general,1,50,4,A hooded metal lamp that protects its flame from wind and directs its light.
-lamp-oil,Lamp Oil,general,0,2,5,A small supply of combustible oil for keeping lamps and lanterns alight.
-rations,"Rations, One Day",general,0,2,0,"Dried meat, hard bread, and other preserved food sufficient for one day of travel."
 cooking-kit,Cooking Kit,tool,2,15,1,"A portable assortment of pots, utensils, and implements for preparing meals over a fire."
-winter-clothing,Winter Clothing,general,1,100,3,"Thick wool, fur, and layered garments intended for travel through bitter weather. When worn, removes up to 2 Setback dice from Survival or Resilience checks caused by cold weather."
-apothecary-kit,Apothecary Kit,tool,2,150,6,"A case of herbs, salves, powders, and small instruments used to prepare remedies."
-healers-kit,Healer's Kit,tool,2,100,3,"Bandages, needles, splints, and basic implements for treating wounds in the field."
-thieves-tools,Thieves' Tools,tool,1,75,5,"Fine picks, probes, and tension tools for working delicate locks and mechanisms."
 climbing-gear,Climbing Gear,tool,1,20,3,"Ropes, straps, hooks, and other equipment for negotiating steep or sheer surfaces."
 hunting-fishing-kit,Hunting & Fishing Kit,tool,2,40,2,"Snares, lines, hooks, and dressing tools for gathering food from the wild."
-navigation-instruments,Navigation Instruments,tool,1,100,6,"A collection of charts, measuring tools, and directional aids for finding a route."
-writing-kit,Writing Kit,tool,1,50,4,"Quills, ink, parchment, and small accessories for correspondence and recordkeeping."
 crowbar,Crowbar,tool,1,10,2,"A heavy iron lever for prying open doors, crates, and stubborn fittings."
 shovel,Shovel,tool,2,10,1,An iron-bladed digging tool with a sturdy wooden handle.
-hammer-pitons,Hammer & Pitons,tool,1,10,3,A small hammer and iron spikes for securing ropes to rock or masonry.
-basic-tack,Bridle & Basic Tack,tack,1,20,1,"A bridle, reins, and simple fittings for leading and controlling a mount."
-riding-saddle,Riding Saddle,tack,3,50,3,A fitted leather seat that makes long journeys on horseback more secure and comfortable.
-war-saddle,War Saddle,tack,4,150,5,"A high-pommeled, reinforced saddle built to keep a rider steady in the violence of combat."
-saddlebags,Saddlebags,tack,2,25,1,Paired leather bags that hang beside a saddle to carry supplies.
-pack-saddle,Pack Saddle,tack,4,40,4,A wooden or leather-framed rig designed to balance cargo across a beast of burden.
-horseshoes,Horseshoes,tack,0,10,1,Iron shoes nailed to a horse’s hooves to protect them on hard and stony roads.
-lodging-common,Lodging (Common Room),service,0,2,3,"A night's shelter in the shared quarters of an inn or tavern, usually with a place by the hearth and a straw pallet or space on the floor."
-lodging-private,Lodging (Private Room),service,0,10,5,"A private chamber at an inn, furnished with a bed, washbasin, and a door that can be closed against unwanted company."
-porter,Porter (daily),service,0,1,1,"A hired laborer who carries baggage, hauls supplies, and performs other physically demanding tasks throughout a day's travel."
-torchbearer,Torchbearer (daily),service,0,2,1,"A hired attendant who carries a torch or lantern, keeping the way illuminated while their employer's hands remain free."
-guide,Guide (daily),service,0,5,3,"A local familiar with the roads, trails, settlements, and hazards of a particular region, hired to lead travelers safely through unfamiliar country."
-travel-riverboat,Travel by Riverboat (daily),service,0,10,2,"Passage aboard a riverboat carrying passengers and cargo along the waterways of the Seven Kingdoms, subject to currents, weather, and the river's course."
-travel-wagon,Travel by Wagon (daily),service,0,4,1,"Passage aboard a horse- or mule-drawn wagon traveling the roads and tracks of the realm, with limited comfort among its cargo and fellow passengers."
-travel-carriage,Travel by Carriage (daily),service,0,25,5,"Passage in a covered, horse-drawn carriage offering cushioned seating and shelter from the elements, favored by wealthy travelers and those of noble birth."
-footlocker,Footlocker,general,0,100,1,"Items may be kept in a footlocker at your primary settlement. Items stored this way do not count against your encumbrance but are unavailable while traveling."
+doctors-bag,Doctor's Bag,tool,2,100,3,"Bandages, sutures, splints and instruments for treating wounds with Medicine."
+chemistry-kit,Chemistry Kit,tool,2,150,5,"Glassware, burner and reagents for mixing chems."
+lockpick-set,Lockpick Set,tool,0,25,1,"Bobby pins, a screwdriver and a few filed-down picks."
+tool-kit,Tool Kit,tool,2,75,2,"Wrenches, pliers, tape and spare hardware for Repair checks."
+electronics-kit,Electronics Kit,tool,1,150,4,"Soldering iron, probes and leads for terminals, robots and energy weapons."
+map-compass,Map and Compass,tool,0,50,3,"A pre-War road atlas, corrected by hand, and a working compass."
+geiger-counter,Geiger Counter,tool,1,150,4,"Clicks near radiation, warning the carrier before they take Rads."
+binoculars,Binoculars,tool,1,100,3,Pre-War field glasses for scouting distant ground.
+handheld-radio,Handheld Radio,tool,1,150,4,Two-way radio. Range suffers among tall ruins.
+stimpak,Stimpak,medical,0,50,2,"Heals 5 wounds. Each further Stimpak that day heals 1 less, and the sixth does nothing. No effect on robots."
+radaway,RadAway,medical,0,80,4,Removes 5 Rads. No effect on robots.
+rad-x,Rad-X,medical,0,40,3,Reduces Rads from any source by 2 until the end of the scene. Doses don't stack. No effect on robots.
+robot-repair-kit,Robot Repair Kit,medical,0,50,2,Heals 3 wounds on a robot. A robot can benefit from five per day.
+mentats,Mentats,chem,0,60,3,Add 1 boost to Intelligence and Perception checks. Addiction: Easy Cool check.
+buffout,Buffout,chem,0,60,3,Add 1 boost to Strength and Endurance checks. +3 wound threshold. Addiction: Average Cool check.
+med-x,Med-X,chem,0,75,4,+1 Soak and +1 Ward. Addiction: Average Cool check.
+jet,Jet,chem,0,50,3,"For 3 rounds, take one extra maneuver each turn, beyond the two-maneuver limit. Addiction: Hard Cool check."
+psycho,Psycho,chem,0,75,4,+2 damage with all weapons. Addiction: Hard Cool check.
+addictol,Addictol,chem,0,150,5,Ends one addiction.
+beer,Beer,alcohol,0.5,5,0,"Heals 1 strain (never Rads). 1 setback on Agility, Perception and Intelligence checks until the end of the scene. Addiction: Easy Cool check."
+whiskey,Whiskey,alcohol,0.5,10,1,"Heals 2 strain (never Rads). 2 setbacks on Agility, Perception and Intelligence checks until the end of the scene. Addiction: Average Cool check."
+ammo-38,.38,ammo,0,5,1,One Reload. Used by: Pipe Gun and Pipe Rifle.
+ammo-10mm,10mm,ammo,0,10,2,One Reload. Used by: 10mm Pistol and 10mm Submachine Gun.
+ammo-44-magnum,.44 Magnum,ammo,0,15,4,One Reload. Used by: .44 Magnum Revolver.
+ammo-45,.45,ammo,0,10,2,"One Reload. Used by: Tommy Gun, Combat Rifle and Radium Rifle."
+ammo-308,.308,ammo,0,15,3,One Reload. Used by: Hunting Rifle.
+ammo-556mm,5.56mm,ammo,0,15,3,One Reload. Used by: Assault Rifle.
+ammo-5mm,5mm,ammo,0,20,3,One Reload. Used by: Minigun.
+ammo-12-gauge,12 Gauge,ammo,0,10,2,One Reload. Used by: Combat Shotgun and Double-Barrel Shotgun.
+ammo-railway-spike,Railway Spike,ammo,0,10,5,One Reload. Used by: Railway Rifle.
+ammo-fusion-cell,Fusion Cell,ammo,0,20,3,One Reload. Used by: Laser Pistol and Laser Rifle.
+ammo-plasma-cartridge,Plasma Cartridge,ammo,0,30,5,"One Reload. Used by: Plasma Pistol, Plasma Rifle and Plasma Caster."
+ammo-gamma-round,Gamma Round,ammo,0,25,5,One Reload. Used by: Gamma Gun.
+ammo-fusion-core,Fusion Core,ammo,0,200,6,One Reload. Used by: Gatling Laser and Power Armor.
+ammo-flamer-fuel,Flamer Fuel,ammo,1,30,4,One Reload. Used by: Flamer.
+ammo-missile,Missile,ammo,1,75,5,One shot. Used by: Missile Launcher.
+ammo-mini-nuke,Mini Nuke,ammo,1,500,9,One shot. Used by: Fat Man.
+syringe-radscorpion-venom,Radscorpion Venom Syringe,ammo,0,40,3,"One shot. Target suffers 2 wounds at the start of each of its next 3 turns, ignoring Soak and Ward."
+syringe-endangerol,Endangerol Syringe,ammo,0,60,4,One shot. Target has -1 Soak and -1 Ward (minimum 0) until the end of the scene.
+syringe-lock-joint,Lock Joint Syringe,ammo,0,75,5,One shot. Target is Immobilized for 2 rounds.
+syringe-pax,Pax Syringe,ammo,0,75,5,One shot. Target makes an Average Cool check or can't attack for 3 rounds. Ends if anyone harms it.
+syringe-berserk,Berserk Syringe,ammo,0,100,6,"One shot. Target makes an Average Cool check or attacks the nearest creature, friend or foe, on each of its next 2 turns."
+brahmin-pack,Brahmin Pack,tack,4,40,1,"A padded frame, straps and bags that hold cargo on a brahmin."
+lodging-common,Lodging (Common Room),service,0,2,1,A cot or floor space in a shared room.
+lodging-private,Lodging (Private Room),service,0,10,3,A room with a bed and a door that locks.
+porter,Porter (daily),service,0,5,1,A hired hand who hauls loads.
+guide,Guide (daily),service,0,15,3,"A local who knows the roads, ruins and hazards of one region."
+travel-boat,Boat Passage (daily),service,0,10,3,"Passage on a working boat along the rivers, canals or lakeshore."
+travel-caravan,Caravan Passage (daily),service,0,5,2,A place in a brahmin caravan and the safety of its guards.

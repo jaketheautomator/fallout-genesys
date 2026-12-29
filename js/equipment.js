@@ -1,7 +1,7 @@
 /* Fallout equipment stage; original category CSVs are provisional. */
 "use strict";
 const EQUIPMENT_FILES = {weapon:'weapons',armor:'armor',gear:'gear',mount:'mounts',vehicle:'vehicles',attachment:'attachments'};
-const EQUIPMENT_LABELS = {weapon:'Weapons',armor:'Armor',gear:'General Gear',mount:'Mounts',vehicle:'Vehicles',attachment:'Attachments'};
+const EQUIPMENT_LABELS = {weapon:'Weapons',armor:'Armor',gear:'General Gear',mount:'Animals',vehicle:'Vehicles',attachment:'Attachments'};
 let falloutEquipment=[];
 let equipmentLoadError='';
 let equipmentInstanceCounter=0;
@@ -66,7 +66,23 @@ function starterPackageIds(){
   const combat=STARTER_COMBAT_SKILLS.filter(id=>creation.skills[id]?.tag==='tagrank');
   const choices=combat.length?combat:[starter.fallbackSkill||'small_guns'];
   const noncombat=Object.keys(creation.skills).filter(id=>!STARTER_COMBAT_SKILLS.includes(id)&&creation.skills[id].tag!=='none');
-  return [starter.armor,...choices.map(id=>starter.weapons?.[id]),...noncombat.map(id=>starter.taggedSkillItems?.[id])].filter(Boolean);
+  // One of each weapon, even when two skills share it (Big Guns and Small Guns both give a 10mm Pistol).
+  const weapons=[...new Set(choices.map(id=>starter.weapons?.[id]).filter(Boolean))];
+  const reloads=weapons.flatMap(id=>{
+    const ammo=itemById(id)?.ammoType&&falloutEquipment.find(item=>item.subtype==='ammo'&&item.name===itemById(id).ammoType);
+    return ammo?Array(starter.reloadsPerGun||0).fill(ammo.id):[];
+  });
+  let skillItems=noncombat.map(id=>starter.taggedSkillItems?.[id]).filter(Boolean);
+  const rest=()=>[...weapons,...reloads,...skillItems,...(starter.supplies||[])];
+  const cost=ids=>ids.reduce((sum,id)=>sum+(itemById(id)?.price||0),0);
+  // Over the Origin's starting Caps: swap to cheaper armor, then leave out the most expensive skill items until it fits.
+  const budget=currentOrigin().startingCaps;
+  const armor=starter.budgetArmor&&cost([starter.armor,...rest()])>budget?starter.budgetArmor:starter.armor;
+  while(skillItems.length&&cost([armor,...rest()])>budget){
+    const priciest=skillItems.reduce((a,b)=>(itemById(b)?.price||0)>(itemById(a)?.price||0)?b:a);
+    skillItems=skillItems.filter(id=>id!==priciest);
+  }
+  return [armor,...rest()].filter(Boolean);
 }
 function starterPackage(){
   const ids=starterPackageIds(),items=ids.map(itemById);
@@ -84,14 +100,18 @@ function buyStarterPackage(){
 function equipmentCategoryCard(item){
   const price=item.price===null?'Not normally purchasable':`${item.price.toLocaleString('en-US')} Caps`;
   const details=[];
-  if(item.category==='weapon')details.push(item.skill||'',item.damage?`Damage ${item.damageType==='brawn-plus'?'+':''}${item.damage}`:'',item.critical?`Crit ${item.critical}`:'',item.range||'');
+  if(item.category==='weapon')details.push(item.skill||'',item.damage?`Damage ${item.damageType==='brawn-plus'?'+':''}${item.damage}`:'',item.critical?`Crit ${item.critical}`:'',item.range||'',item.ammoType?`Ammo ${item.ammoType}`:'');
   if(item.category==='armor')details.push(`Soak ${item.soak??0}`,`Ward ${item.ward??0}`,`Defense ${item.defense??0}`);
+  if(item.category==='mount'){
+    details.push(`Strength ${item.brawn}`,`Agility ${item.agility}`,`Soak ${item.soak??0}`,`Wounds ${item.woundThreshold}`,`Carries ${item.encumbranceCapacity}`);
+    try{JSON.parse(item.attacks||'[]').forEach(a=>details.push(`${a.name} +${a.damage.value}, Crit ${a.critical}${(a.qualities||[]).map(q=>', '+q.name).join('')}`));}catch(err){console.error('Animal attacks:',item.id,err);}
+  }
   if(item.encumbrance!==null)details.push(`Enc ${item.encumbrance}`);
   if(item.hardPoints!==null)details.push(`HP ${item.hardPoints}`);
   if(item.hardPointCost!==null)details.push(`HP Cost ${item.hardPointCost}`);
   if(item.qualities)details.push(item.qualities);
   const info=details.filter(Boolean).join(' · ');
-  return `<div class="equipment-catalog-card"><h5>${escapeHtml(item.name)}</h5><p>${escapeHtml(info)}</p><p>${escapeHtml(item.effect||'')}</p><p><strong>Price:</strong> ${price}</p><p><strong>Rarity:</strong> ${item.rarity??'—'}</p>${item.purchasable?`<button type="button" data-equipment-buy="${escapeHtml(item.id)}" ${canBuyEquipment(item)?'':'disabled'}>Buy</button>`:''}</div>`;
+  return `<div class="equipment-catalog-card"><h5>${escapeHtml(item.name)}</h5><p>${escapeHtml(info)}</p>${String(item.effect||item.abilities||'').split('|').map(t=>`<p>${escapeHtml(t)}</p>`).join('')}${item.modifications&&item.modifications!=='None'?`<p><strong>Upgrades:</strong> ${escapeHtml(item.modifications)}</p>`:''}<p><strong>Price:</strong> ${price}</p><p><strong>Rarity:</strong> ${item.rarity??'—'}</p>${item.purchasable?`<button type="button" data-equipment-buy="${escapeHtml(item.id)}" ${canBuyEquipment(item)?'':'disabled'}>Buy</button>`:''}</div>`;
 }
 function equipmentDetails(id,title,content,category=false){const isOpen=(category?equipmentUI.openCategories:equipmentUI.openPanels).has(id);return `<details ${category?'class="equipment-catalog-category"':''} data-equipment-details="${escapeHtml(id)}" data-category="${category?'1':'0'}" ${isOpen?'open':''}><summary>${title}</summary><div class="equipment-section-content">${content}</div></details>`;}
 function renderEquipmentStep(){
@@ -101,7 +121,7 @@ function renderEquipmentStep(){
   const spent=equipmentSpent(),remaining=equipmentCaps();
   const summary=`<div class="equipment-summary"><p><strong>Starting Wealth</strong>${currentOrigin().startingCaps.toLocaleString('en-US')} Caps</p><p><strong>Spent</strong>${spent.toLocaleString('en-US')} Caps</p><p><strong>Remaining</strong>${remaining.toLocaleString('en-US')} Caps</p><p><strong>Encumbrance</strong>${equipmentEncumbrance()} / ${equipmentThreshold()}</p><p><strong>Weapon Hard Points</strong>0 / 0</p><p><strong>Armor Hard Points</strong>0 / ${equipped?.hardPoints||0}</p></div>`;
   const packageData=starterPackage();
-  const packageContents=packageData.items.map(item=>`<li>${escapeHtml(item?.name||'Unavailable item')}</li>`).join('');
+  const packageContents=[...new Set(packageData.ids)].map(id=>{const count=packageData.ids.filter(other=>other===id).length;return `<li>${escapeHtml(itemById(id)?.name||'Unavailable item')}${count>1?` ×${count}`:''}</li>`;}).join('');
   const packageSection=equipmentDetails('package','Starting Package',`<ul>${packageContents}</ul><p><strong>Total cost:</strong> ${packageData.price===null?'Unavailable':packageData.price.toLocaleString('en-US')+' Caps'}</p><button type="button" data-buy-package ${canBuyStarterPackage()?'':'disabled'}>Purchase Starting Package</button>`);
   const armorSection=equipmentDetails('armor','Equipped Armor',`<label>Armor: <select data-equipment-armor><option value="">None</option>${ownedArmor.map(e=>`<option value="${e.instanceId}" ${e.instanceId===creation.equippedArmor?'selected':''}>${escapeHtml(itemById(e.id).name)}</option>`).join('')}</select></label><p><strong>Armor Soak:</strong> ${equipped?.soak||0}</p><p><strong>Armor Ward:</strong> ${equipped?.ward||0}</p><p><strong>Armor Defense:</strong> ${equipped?.defense||0}</p>${equipped?`<p>Currently wearing: ${escapeHtml(equipped.name)}</p>`:''}`);
   const inventoryContent=creation.containers.map(container=>{

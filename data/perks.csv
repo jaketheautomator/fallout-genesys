@@ -26,8 +26,8 @@ idiot_savant,Idiot Savant,1,Passive,false,,,int<=3,,"When you spend AP on a chec
 commando,Commando,2,Passive,true,,,,,+1 damage per rank with Small Guns or Energy Weapons that have Auto-fire.,FO3/NV/FO4,,Locked
 heavy_gunner,Heavy Gunner,2,Passive,true,,,,,+1 damage per rank with Big Guns.,FO4,,Locked
 demolition_expert,Demolition Expert,2,Passive,true,,,,,+1 damage and +1 Blast per rank with Explosives and thrown explosives.,FO3/NV/FO4,,Locked
-gun_nut,Gun Nut,2,Passive,true,,,,,Choose a different weapon for each rank: it gains +1 hard point. Remove 1 setback from checks to install weapon modifications.,"FO4 (Science!, Blacksmith folded in)",Tinkerer,Locked
-armorer,Armorer,2,Passive,true,,,,,Choose a different armor for each rank: it gains +1 hard point. Remove 1 setback from checks to install armor modifications.,FO4,Tinkerer,Locked
+gun_nut,Gun Nut,2,Passive,true,3,,,,"Rank 1: add 1 boost to checks to install weapon upgrades, and failing one no longer uses up that upgrade. Rank 2: also lower the difficulty of those checks by one step. Rank 3: every weapon you own that has hard points gains +1 hard point.","FO4 (Science!, Blacksmith folded in)",,Locked
+armorer,Armorer,2,Passive,true,3,,,,"Rank 1: add 1 boost to checks to install armor upgrades, and failing one no longer uses up that upgrade. Rank 2: also lower the difficulty of those checks by one step. Rank 3: every suit of armor you own that has hard points gains +1 hard point.",FO4,,Locked
 jury_rigging,Jury Rigging,2,Active (Action),false,,,,,"Make a Repair check to raise an item's Condition one step, using any similar item as parts.",NV,Jury Rigged,Locked
 living_anatomy,Living Anatomy,2,Passive,false,,,,,+1 damage against humans and ghouls. Add 1 boost to Medicine checks on humans and ghouls.,NV,,Locked
 action_hero,Action Hero,2,Active (Incidental),false,,,,,"Once per round, spend 1 AP to take one extra maneuver, beyond the two-maneuver limit.",FO3/NV/FO4 (Action Boy/Girl),,Locked
