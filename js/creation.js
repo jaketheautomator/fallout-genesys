@@ -106,28 +106,41 @@ function perkXpSpent() {
     return sum;
   },0);
 }
+function perkMaxRank(perk) { return perk.ranked ? (perk.maxRanks || Infinity) : 1; }
+function perkAtMaxRank(perk) { return perkRank(perk.id) >= perkMaxRank(perk); }
 function perkPrerequisitesMet(perk) { return perk.prerequisites.every(id => perkRank(id)>0); }
+// Displayed SPECIAL score (1-10), including Origin modifiers.
+function specialScore(id) {
+  return FALLOUT_RULES.score[creation.ranks[id]] + Number(currentOrigin().specialModifiers?.[id] || 0);
+}
+function perkSpecialMet(perk) {
+  return perk.specialRequirements.every(({stat,op,value}) => op==='>=' ? specialScore(stat)>=value : specialScore(stat)<=value);
+}
+function perkOriginAllowed(perk) { return !perk.excludedOrigins.includes(currentOrigin().id); }
+function perkEligible(perk) { return perkPrerequisitesMet(perk) && perkSpecialMet(perk) && perkOriginAllowed(perk); }
 function pyramidValid() {
   for (let tier=2;tier<=5;tier++) {
     if (perkTierCount(tier)>0 && perkTierCount(tier)>=perkTierCount(tier-1)) return false;
   }
   return true;
 }
-function prerequisitesValid() { return falloutPerks.every(perk => !perkRank(perk.id)||perkPrerequisitesMet(perk)); }
+function perkChainsValid() { return falloutPerks.every(perk => !perkRank(perk.id)||perkPrerequisitesMet(perk)); }
+function prerequisitesValid() { return falloutPerks.every(perk => !perkRank(perk.id)||(perkEligible(perk)&&perkRank(perk.id)<=perkMaxRank(perk))); }
 function canAddPerkAtTier(tier) {
   if(tier===1) return true;
   return perkTierCount(tier-1) > perkTierCount(tier)+1;
 }
 function canPurchasePerk(id) {
   const perk=perkById(id);
-  if(!perk || (!perk.ranked && perkRank(id)) || !perkPrerequisitesMet(perk)) return false;
+  if(!perk || perkAtMaxRank(perk) || !perkEligible(perk)) return false;
   const tier=perkEffectiveTier(perk,perkRank(id)+1);
   return canAddPerkAtTier(tier) && 5*tier<=effectiveStartingXP()-xpSpent();
 }
 function canRemovePerk(id) {
   if(!perkRank(id)) return false;
   creation.perks[id]--;
-  const allowed=pyramidValid() && prerequisitesValid();
+  // Only perk-to-perk prerequisites block a removal, so a perk made invalid by a SPECIAL change can still be removed.
+  const allowed=pyramidValid() && perkChainsValid();
   creation.perks[id]++;
   return allowed;
 }
@@ -162,27 +175,41 @@ function renderPerks() {
       ${purchasedPerksAtTier(tier).map(({perk,rank})=>`<div class="talent-pyramid-slot talent-pyramid-slot-filled">${escapeHtml(perk.name)}${perk.ranked&&rank>1?` (Rank ${rank})`:''}</div>`).join('')}
       ${canAddPerkAtTier(tier)?'<div class="talent-pyramid-slot talent-pyramid-slot-empty"></div>':''}</div>`).join('')}</div>
     ${[1,2,3,4,5].map(tier => {
-      const entries=falloutPerks.filter(perk => perkRankAtTier(perk,tier)!==null || perkEffectiveTier(perk,perkRank(perk.id)+1)===tier);
+      const entries=falloutPerks.filter(perk => perkRankAtTier(perk,tier)!==null || (!perkAtMaxRank(perk) && perkEffectiveTier(perk,perkRank(perk.id)+1)===tier));
       return `<details class="talent-tier" open><summary class="talent-tier-summary"><span>Tier ${tier}</span><span class="talent-tier-count">${perkTierCount(tier)} Purchased</span></summary>
         ${entries.length?`<div class="talent-list">${entries.map(perk => renderPerkCard(perk,tier)).join('')}</div>`:'<p>No perks available at this tier.</p>'}</details>`;
     }).join('')}</section>`;
+}
+function perkRequirementText(perk) {
+  const parts=[];
+  if(perk.prerequisites.length) parts.push(`Prerequisite: ${perk.prerequisites.map(id=>perkById(id)?.name||id).join(', ')}`);
+  if(perk.specialRequirements.length) parts.push(`Requires ${perk.specialRequirements.map(({stat,op,value})=>`${stat.toUpperCase()} ${value} or ${op==='>='?'higher':'lower'}`).join(', ')}`);
+  if(perk.excludedOrigins.length) parts.push(`Not available to: ${perk.excludedOrigins.map(id=>FALLOUT_ORIGINS.find(o=>o.id===id)?.name||id).join(', ')}`);
+  return parts;
 }
 function renderPerkCard(perk,displayTier) {
   const purchasedRank=perkRankAtTier(perk,displayTier);
   const currentRank=perkRank(perk.id);
   const highestTier=currentRank?perkEffectiveTier(perk,currentRank):null;
   const nextTier=perkEffectiveTier(perk,currentRank+1);
-  const canShowPurchase=nextTier===displayTier && (perk.ranked || !currentRank);
+  const canShowPurchase=nextTier===displayTier && !perkAtMaxRank(perk);
   return `<div class="talent-card ${purchasedRank!==null?'talent-card-purchased':''}">
     <h4>${escapeHtml(perk.name)}</h4>
-    <div class="talent-metadata">${escapeHtml(perk.activation)}${perk.ranked?' <span>; Ranked</span>':''}</div>
+    <div class="talent-metadata">${escapeHtml(perk.activation)}${perk.ranked?` <span>; Ranked${perk.maxRanks?` (max ${perk.maxRanks})`:''}</span>`:''}</div>
     <p class="talent-description">${escapeHtml(perk.description)}</p>
-    ${perk.prerequisites.length?`<p class="talent-prerequisites">Prerequisite: ${escapeHtml(perk.prerequisites.map(id=>perkById(id)?.name||id).join(', '))}</p>`:''}
+    ${perkRequirementText(perk).map(text=>`<p class="talent-prerequisites">${escapeHtml(text)}</p>`).join('')}
     <div class="talent-controls">
       ${currentRank>0 && highestTier===displayTier?`<button type="button" data-perk="${escapeHtml(perk.id)}" data-perk-delta="-1" ${!canRemovePerk(perk.id)?'disabled':''}>Purchased</button>`:''}
       ${canShowPurchase?`<button type="button" data-perk="${escapeHtml(perk.id)}" data-perk-delta="1" ${!canPurchasePerk(perk.id)?'disabled':''}>${nextTier*5} XP</button>`:''}
     </div>
   </div>`;
+}
+function splitList(value) { return String(value||'').split('|').map(p=>p.trim()).filter(Boolean); }
+// special_requirements holds entries like int>=5 or int<=3, separated by |.
+function parseSpecialRequirement(text,perkId) {
+  const match=/^(str|per|end|cha|int|agi)\s*(>=|<=)\s*(\d+)$/i.exec(text);
+  if(!match)throw new Error(`Invalid special_requirements for ${perkId}: ${text}`);
+  return { stat:match[1].toLowerCase(), op:match[2], value:Number(match[3]) };
 }
 function parsePerkCsv(csv) {
   const rows=[];let row=[],field='',quoted=false;
@@ -200,7 +227,9 @@ function parsePerkCsv(csv) {
   if(!headers||!['id','name','tier','activation','ranked','prerequisites','description'].every(h=>headers.includes(h)))throw new Error('Missing CSV columns');
   return rows.map(cells=>{
     const record=Object.fromEntries(headers.map((key,i)=>[key,cells[i]||'']));
-    return { id:record.id, name:record.name, tier:Number(record.tier),activation:record.activation, ranked:record.ranked.toLowerCase()==='true',prerequisites:record.prerequisites.split('|').map(p=>p.trim()).filter(Boolean),description:record.description };
+    return { id:record.id, name:record.name, tier:Number(record.tier),activation:record.activation, ranked:record.ranked.toLowerCase()==='true',prerequisites:splitList(record.prerequisites),description:record.description,
+      maxRanks:Number(record.max_ranks)||null, excludedOrigins:splitList(record.excluded_origins),
+      specialRequirements:splitList(record.special_requirements).map(text=>parseSpecialRequirement(text,record.id)) };
   }).filter(p=>p.id&&p.name&&p.tier>=1&&p.tier<=5);
 }
 async function loadPerks() {

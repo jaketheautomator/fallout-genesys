@@ -14,7 +14,7 @@ function reviewValidation() {
   if (FALLOUT_SKILLS.some(s=>!['none','tag','tagrank'].includes(creation.skills[s.id]?.tag)||!Number.isInteger(creation.skills[s.id]?.purchased)||creation.skills[s.id]?.purchased<0||skillRank(s.id)>MAX_SKILL_RANK))
     issues.push(['skills','One or more skills have invalid ranks or Tag selections.']);
   if (xpSpent()>effectiveStartingXP()) issues.push(['special','XP spending exceeds available XP.']);
-  if (!pyramidValid() || !prerequisitesValid()) issues.push(['perks','Perk prerequisites or pyramid are invalid.']);
+  if (!pyramidValid() || !prerequisitesValid()) issues.push(['perks','One or more Perks break their prerequisites, SPECIAL or Origin limits, rank limits, or the pyramid.']);
   if (equipmentCaps()<0) issues.push(['equipment','Equipment costs exceed available Caps.']);
   if (['backpack','footlocker'].some(id=>creation.equipment.filter(e=>e.id===id).length>1)) issues.push(['equipment','Only one Backpack and one Footlocker may be owned.']);
   if (creation.equipment.some(e=>!containerById(e.containerId??0))) issues.push(['equipment','Some equipment is assigned to a missing container.']);
@@ -166,7 +166,7 @@ function importCharacterJSON(text){
   const skills={};for(const s of FALLOUT_SKILLS){const entry=c.skills?.[s.id];if(!entry||!['none','tag','tagrank'].includes(entry.tag)||!Number.isInteger(entry.purchased)||entry.purchased<0||entry.purchased+Number(origin.skillBonuses?.[s.id]||0)+(entry.tag==='tagrank'?1:0)>2)throw new Error(`Invalid skill data: ${s.name}`);skills[s.id]={tag:entry.tag,purchased:entry.purchased};}
   if(Object.values(skills).filter(s=>s.tag==='tag').length>(origin.tagPicks??4)||Object.values(skills).filter(s=>s.tag==='tagrank').length>(origin.tagRankPicks??4))throw new Error('Too many Tag selections.');
   const perks={};if(!c.perks||typeof c.perks!=='object'||Array.isArray(c.perks))throw new Error('Invalid Perks data.');
-  for(const [id,n] of Object.entries(c.perks)){const perk=perkById(id);if(!perk||!Number.isInteger(n)||n<0||n>(perk.ranked?5:1))throw new Error(`Unknown or invalid Perk: ${id}`);perks[id]=n;}
+  for(const [id,n] of Object.entries(c.perks)){const perk=perkById(id);if(!perk||!Number.isInteger(n)||n<0||n>Math.min(5,perkMaxRank(perk)))throw new Error(`Unknown or invalid Perk: ${id}`);perks[id]=n;}
   if(!Array.isArray(c.equipment)||!Array.isArray(c.containers)||c.equipment.length>500||c.containers.length>3)throw new Error('Invalid equipment or container list.');
   const equipment=c.equipment.map(e=>{if(!itemById(e.id)||!Number.isInteger(e.instanceId)||e.instanceId<1||!Number.isInteger(e.containerId)||e.containerId<0)throw new Error('Unknown equipment or invalid inventory instance.');return {instanceId:e.instanceId,id:e.id,containerId:e.containerId,source:e.source==='starter'?'starter':'purchased'};});
   const containers=c.containers.map(cont=>{if(!Number.isInteger(cont.id)||cont.id<0||!['backpack','footlocker',undefined].includes(cont.kind))throw new Error('Invalid container.');return {id:cont.id,name:String(cont.name||'').slice(0,80),kind:cont.kind,ownerInstanceId:cont.ownerInstanceId,stowed:cont.kind==='footlocker'?true:!!cont.stowed};});
